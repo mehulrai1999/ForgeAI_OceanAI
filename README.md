@@ -1,10 +1,50 @@
-# ForgeAI: the agent that builds agents
+# ForgeAI: The Agent That Builds Agents
+### OceanAI Recruitment Assignment — GenAI Implementation & Demonstration
 
 Give ForgeAI a one-paragraph brief and a folder of documents. It interviews the requester, checks that the
 documents can actually support the brief, generates an agent definition, writes its own test set, judges the
 agent, diagnoses failures, applies targeted fixes, and hands back the agent plus an honest quality report.
-Everything runs on small local models (Ollama): `qwen2.5:3b` for the agent and generation, `llama3.2:3b` as the
-judge (a different model family on purpose), `nomic-embed-text` for optional embeddings.
+Everything runs locally on small open-source models via **Ollama**: `qwen2.5:3b` for the agent and generation, `llama3.2:3b` as the
+judge (a different model family on purpose for bias defense), and `nomic-embed-text` for embeddings and hybrid retrieval.
+
+> **Project & Interface Notice:**  
+> This project operates through a robust, interactive **Command Line Interface (CLI)** and automated batch pipelines (`chat.py`, `forge_run.py`, `show_results.py`, `eval_cli.py`). A web graphical dashboard was conceived as an optional stretch goal in initial architecture drafts, but is not implemented in this repository.
+
+---
+
+## Repository & Attribution
+
+* **Origin / Upstream Base:** [muskan-424/forgeai](https://github.com/muskan-424/forgeai)
+* **Final Destination Repository:** [mehulrai1999/ForgeAI_OceanAI](https://github.com/mehulrai1999/ForgeAI_OceanAI)
+* **Author / Submitter:** Mehul Rai
+* **Workspace Contributions:** Local dependency and environment setup, verification on Windows with live Ollama local model daemons (`qwen2.5:3b`, `llama3.2:3b`, `nomic-embed-text`), 107-test automated test suite verification, live demonstration of HR Policy and Ship-spares procurement agents with tool integration and groundability refusal gates, and stage-1 artifact generation.
+
+---
+
+## Technology Stack & Prerequisites
+
+* **Python:** 3.11+
+* **Dependencies:** `pydantic>=2.5`, `pyyaml>=6.0`, `pypdf>=4.0`, `requests>=2.31`, `pytest>=8.0`, `fpdf2>=2.7`
+* **Local LLM Engine:** [Ollama](https://ollama.com/) (running at `http://localhost:11434`)
+  * `qwen2.5:3b` (Agent generation & conversational runtime)
+  * `llama3.2:3b` (Evaluation Judge, separate model family)
+  * `nomic-embed-text` (Embedding model for hybrid retrieval)
+
+---
+
+## Configuration
+
+Default settings can be customized using environment variables or a `.env` file (see [`.env.example`](.env.example)):
+
+* `FORGE_BACKEND`: `ollama` (default) or `mock` (deterministic mock for unit tests)
+* `OLLAMA_URL`: Base URL for Ollama daemon (default: `http://localhost:11434`)
+* `FORGE_AGENT_MODEL`: Agent & generator model (default: `qwen2.5:3b`)
+* `FORGE_JUDGE_MODEL`: Evaluation judge model (default: `llama3.2:3b`)
+* `FORGE_EMBED_MODEL`: Embedding model (default: `nomic-embed-text`)
+* `FORGE_CACHE_DIR`: Directory for model response cache (default: `.llm_cache/`)
+* `FORGE_LLM_TIMEOUT`: Timeout in seconds for LLM requests (default: `300`)
+
+---
 
 ```
 brief + docs/

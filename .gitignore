@@ -1,10 +1,32 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
-.pytest_cache/
-.llm_cache/
-*.pyc
+*.py[cod]
+*$py.class
 
-# the assignment brief says not to copy or share it
+# Testing and coverage
+.pytest_cache/
+
+# Local LLM disk cache and model weights
+.llm_cache/
+
+# Environments and credentials
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.local
+.env.*.local
+*.log
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Assignment brief guidelines (not to share original prompt brief PDF)
 OceanAI_*.pdf
 
-# local machine helper, unrelated to ForgeAI
+# Local machine helpers
 scripts/
